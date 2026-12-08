@@ -1,45 +1,52 @@
-# 给学员智能体
+# 给任何智能体
 
-帮学员在自己的 Mac 或 Windows 上用起「斯文Buddy · AI伴学」。这是一个本地网页，不是需要安装的软件。
+学员是初学者。你的任务到浏览器里出现课程页面才算完成。不要让学员自己去文件夹里找网页、双击或解压。
 
-## 做成什么样
+## 你要做成这样
 
-- 学员电脑上有完整文件夹。
-- 默认浏览器打开了 `斯文Buddy AI伴学.html`。
-- 页面能看到「斯文Buddy · AI伴学」，logo 正常显示。
+浏览器里能看到「斯文Buddy · AI 伴学」。然后只用白话告诉学员：网站已经打开，从左边第一课开始学。学习进度记在这个浏览器里，换浏览器或换电脑不会自动带过去。
 
-## 按这个做
+不要解释 Git、HTML、文件夹和命令。
 
-1. 克隆或下载整个仓库，不要只保存 HTML。
+## 下载到学员的电脑
 
-   ```bash
-   git clone https://github.com/sunweyun-blip/siwen-buddy-ai.git
-   ```
+优先克隆整个仓库：
 
-   没有 Git 时，用 GitHub 页面的 Code → Download ZIP，并用系统自带解压，保证中文文件名不变。
+```bash
+git clone https://github.com/sunweyun-blip/siwen-buddy-ai.git
+```
 
-2. 进入解压或克隆后的文件夹。确认旁边有 `assets/logo.png`。
+然后进入 `siwen-buddy-ai` 文件夹。没有 Git 时，下载 GitHub 上的 ZIP，用系统自带解压，进入解压出来的、里面有 `index.html` 的那一层。
 
-3. 打开网站。
+## 你自己打开网站
 
-   Mac：
+先确认当前文件夹里有 `index.html`，再执行对应系统的这一条。
 
-   ```bash
-   open "斯文Buddy AI伴学.html"
-   ```
+Mac：
 
-   Windows PowerShell：
+```bash
+open index.html
+```
 
-   ```powershell
-   Invoke-Item ".\斯文Buddy AI伴学.html"
-   ```
+Windows PowerShell：
 
-   学员也可以双击该 HTML。Mac 可双击 `打开伴学.command`（若被拦住，先 `chmod +x 打开伴学.command`，或右键选择「打开」）。Windows 可双击 `打开伴学.bat`。
+```powershell
+Start-Process .\index.html
+```
 
-4. 告诉学员：进度、笔记、收藏存在当前浏览器本地，换浏览器或换电脑不会跟着走。
+打开失败时，你继续处理，不要把这一步交还给学员：
+
+- Mac 再执行 `open "斯文Buddy AI伴学.html"`。若系统拦住 `.command` 文件，执行 `chmod +x 打开伴学.command` 后再运行它。
+- Windows 再执行 `.\打开伴学.bat`，或在命令提示符里执行 `start "" "斯文Buddy AI伴学.html"`。
+
+## 你没法操作学员的电脑时
+
+不要教学员下载、解压、找文件。只把这一个链接发给学员，让他点开：
+
+https://sunweyun-blip.github.io/siwen-buddy-ai/
 
 ## 不要做
 
-- 不要修改知识库、网页或构建脚本，除非学员明确要求改课程。
 - 不要运行 `更新网站.command`、`更新网站.bat` 或 `node 构建工具/生成网站.mjs`。
-- 不要把课程正文再上传到公开网盘、网站或其他代码仓库。
+- 不要修改课程，除非学员明确要求改课。
+- 不要把课程正文再公开发到别的地方。
