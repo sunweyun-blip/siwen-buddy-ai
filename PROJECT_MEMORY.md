@@ -18,4 +18,4 @@
 - 完成内容：新增 `index.html` 作为入口，打开后立刻进入 `斯文Buddy AI伴学.html`。`README.md`、`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` 都要求智能体自己执行打开命令。不能操作学员电脑时，只发送在线地址 https://sunweyun-blip.github.io/siwen-buddy-ai/ 。
 - 关键决策及理由：聊天类智能体无法在学员电脑上执行命令，所以保留一个点开就能学的网址；能执行命令的智能体则必须打开本地 `index.html`。加了 `.nojekyll`，避免 GitHub Pages 用 Jekyll 改写静态文件。
 - 验证：2026-12-08 在本机用 `http://127.0.0.1:9876/index.html` 打开，浏览器跳到课程页，标题为「斯文Buddy · AI 伴学」，能看到 logo、12 大主课和「从主课第一节开始」。
-- 未完成事项：在线课程页是否已在 GitHub Pages 开启，以仓库设置和该网址的实际打开结果为准。Windows 真机未测。
+- 需要回填的结果：2026-12-08 已开启 GitHub Pages。打开 https://sunweyun-blip.github.io/siwen-buddy-ai/ 会进入课程页，标题为「斯文Buddy · AI 伴学」，页面上有 12 大主课。Windows 真机未测。
