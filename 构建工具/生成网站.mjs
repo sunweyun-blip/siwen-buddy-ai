@@ -76,6 +76,39 @@ function loadLessonsFromDir(baseDir, skipUnderscore = true) {
   return list;
 }
 
+// 学员包不含未开放专栏的原稿。只解析旧网页内嵌的 JSON，不执行网页脚本。
+function reuseColumn(cs, lessons) {
+  if (!fs.existsSync(OUT_PATH)) {
+    console.error(`缺少专栏目录：知识库/${cs["目录"]}`);
+    console.error("已停止，没有改动现有的「斯文Buddy AI伴学.html」。");
+    console.error("学员直接打开现成网页即可。若确定去掉该专栏，请先从「知识库/_专栏结构.json」删除对应项，再重新运行。");
+    process.exit(1);
+  }
+  const html = fs.readFileSync(OUT_PATH, "utf8");
+  const match = html.match(/<script>window\.KB=([\s\S]*?);<\/script>/);
+  if (!match) throw new Error("现有网页缺少 window.KB，停止生成。");
+  const kb = JSON.parse(match[1]);
+  const column = kb.columns.find(c => c.id === cs.id);
+  const cached = kb.lessons.filter(l => l.col === cs.id);
+  if (!column || !cached.length || column.lessons.length !== cached.length ||
+      cached.some((l, j) => l.i !== column.lessons[j] || l.oi !== j + 1 || !l.title)) {
+    throw new Error(`现有网页中的专栏 ${cs.id} 目录不完整，停止生成。`);
+  }
+
+  // 主课始终从知识库重建。同步换算专栏及各主题的索引，不沿用旧主课的偏移量。
+  const indices = new Map(cached.map((l, j) => [l.i, lessons.length + j]));
+  const remap = i => {
+    if (!indices.has(i)) throw new Error(`专栏 ${cs.id} 课节索引无效：${i}`);
+    return indices.get(i);
+  };
+  column.locked = column.locked || cs["正文开放"] === false;
+  column.lessons = column.lessons.map(remap);
+  for (const t of column.topics) t.lessons = t.lessons.map(remap);
+  for (const l of cached) lessons.push({ ...l, i: remap(l.i) });
+  console.log(`专栏源目录缺失，沿用现有网页中的专栏目录（${cs.id}，${cached.length} 讲）`);
+  return column;
+}
+
 function main() {
   const structPath = path.join(KB_DIR, "_课程结构.json");
   const struct = fs.existsSync(structPath) ? JSON.parse(fs.readFileSync(structPath, "utf-8")) : [];
@@ -129,20 +162,13 @@ function main() {
   parts.sort((a, b) => a.n - b.n);
 
   // 2. Load Standalone Columns (appended after main lessons so localStorage indices 0..135 never shift!)
-  // 学员包里故意不带未开放专栏的原稿。目录缺失时如果继续生成，会把网页里已有的专栏目录覆盖掉。
-  for (const cs of colStruct) {
-    const colDir = path.join(KB_DIR, cs["目录"]);
-    if (!fs.existsSync(colDir)) {
-      console.error(`缺少专栏目录：知识库/${cs["目录"]}`);
-      console.error("已停止，没有改动现有的「斯文Buddy AI伴学.html」。");
-      console.error("学员直接打开现成网页即可。若确定去掉该专栏，请先从「知识库/_专栏结构.json」删除对应项，再重新运行。");
-      process.exit(1);
-    }
-  }
-
   const columns = [];
   for (const cs of colStruct) {
     const colDir = path.join(KB_DIR, cs["目录"]);
+    if (!fs.existsSync(colDir)) {
+      columns.push(reuseColumn(cs, lessons));
+      continue;
+    }
     const colList = loadLessonsFromDir(colDir, false);
     const colObj = {
       id: cs["id"],
@@ -223,6 +249,8 @@ function main() {
 
   console.log(`✓ 已生成：${OUT_PATH}`);
   console.log(`  主课 ${parts.length} 模块 (${mainLessons.length}/${plannedTotal} 节) + 独立专栏 ${columns.length} 个 (${colTotal} 讲) | 共 ${lessons.length} 篇 | ${data.words} 万字 | ${(fs.statSync(OUT_PATH).size / 1024).toFixed(1)} KB`);
+  console.log(`  partCount=${data.partCount}, total=${data.total}, plannedTotal=${plannedTotal}, colTotal=${colTotal}, allTotal=${data.allTotal}, words=${data.words}`);
+  for (const c of columns) console.log(`  ${c.id} locked=${c.locked}，${c.lessons.length} 讲`);
 }
 
 main();

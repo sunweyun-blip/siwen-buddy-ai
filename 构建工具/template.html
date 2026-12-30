@@ -23,7 +23,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   #app.view-in > *{animation:none}
-  .pcard,.btn,.row,.nav-end a,.hd-nav a{transition:none}
+  .btn,.row,.nav-end a,.hd-nav a{transition:none}
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -79,15 +79,15 @@ h1,h2,h3,h4,p{margin:0}
 .chip.on{background:var(--night);border-color:var(--night);color:#fff}
 
 /* ---------- 首页 ---------- */
-.hero{padding:56px 0 26px;position:relative}
+.hero{padding:44px 0 10px;position:relative}
 .hero:before{content:"";position:absolute;inset:0 0 auto;height:340px;background:radial-gradient(900px 260px at 12% -10%, #efe8fa 0%, transparent 70%);pointer-events:none}
 .hero h1{font-size:clamp(34px,4.4vw,56px);line-height:1.1;letter-spacing:-.02em;font-weight:850;margin:16px 0 0;max-width:19em}
 .hero h1 span{color:#8f79d8}
 .hero .lead{margin-top:16px;max-width:48em;font-size:16px;color:var(--muted);line-height:1.8}
-.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.02em}
 .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
-.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:12px;font-weight:700;font-size:14px;transition:.18s}
 .btn.dark{background:var(--night);color:#fff;box-shadow:0 10px 24px #19162b26}
 .btn.dark:hover{transform:translateY(-1px);box-shadow:0 14px 30px #19162b33}
@@ -98,15 +98,86 @@ h1,h2,h3,h4,p{margin:0}
 .sec-hd h2{font-size:23px;font-weight:800;letter-spacing:-.01em}
 .sec-hd p{font-size:13px;color:var(--muted);margin-top:4px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.pcard{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--sh);transition:.2s;overflow:hidden;display:flex;flex-direction:column}
-.pcard:hover{transform:translateY(-2px);border-color:#d6ccef;box-shadow:0 18px 40px rgba(32,26,48,.09)}
-.pcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc,#64748b)}
-.pcard .no{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
-.pcard h3{font-size:17.5px;font-weight:800;margin:8px 0 8px;line-height:1.35}
-.pcard p{font-size:13px;color:var(--muted);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pcard .foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0}
-.pcard .cnt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.book-wall{
+  --shelf-columns:4;--shelf-gap:clamp(24px,2.7vw,40px);
+  --sw-text:#292723;--sw-secondary:#5e5b55;--sw-line:#e3e0d9;--sw-accent:#b85f40;--gold:#c9a227;
+  background-color:#faf9f5;
+  background-image:repeating-linear-gradient(0deg,#63552d08 0 1px,transparent 1px 32px),
+    repeating-linear-gradient(90deg,#63552d08 0 1px,transparent 1px 32px);
+}
+.book-wall .sec-hd{margin:32px 0 28px;border-color:var(--sw-line)}
+.book-wall .grid,.book-wall .col-quiet{
+  display:grid;grid-template-columns:repeat(var(--shelf-columns),minmax(0,1fr));gap:48px var(--shelf-gap)
+}
+.book-wall .pcard,.book-wall .col-quiet{color:var(--sw-text);border-radius:6px}
+.book-wall :is(.pcard,.col-quiet):focus-visible{outline:2px solid var(--sw-accent);outline-offset:6px}
+.book-cover{
+  position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:3/4;width:100%;overflow:hidden;
+  border-radius:5px 8px 8px 5px;color:#fffdf6;background-color:var(--pc);
+  background-image:linear-gradient(155deg,#211b3812,#11102963),
+    repeating-linear-gradient(115deg,#fff1 0 .5px,transparent .5px 3px);
+  box-shadow:inset 0 1px 1px #ffffff52,inset 1px -2px 3px #211a3145,
+    0 2px 3px #35251526,0 10px 16px -8px #3525154d,0 18px 28px -15px #35251538;
+}
+/* 书脊压槽和右侧纸页 */
+.book-cover:before,.book-cover:after{content:"";position:absolute;inset:0 auto 0 0;width:7%;z-index:1}
+.book-cover:before{background:linear-gradient(90deg,#140e2840,#ffffff24 22%,transparent 48%,#11092933 74%,#ffffff29 86%,transparent)}
+.book-cover:after{inset:2px 0 3px auto;width:4px;background:linear-gradient(90deg,#20163226,#fff9e6cc 35%,#fff9e675 65%,#20163226)}
+.book-imprint{position:absolute;inset:7% 10% auto 12%;display:flex;align-items:center;gap:4cqw;font:600 4.1cqw/1 var(--body);letter-spacing:.05em}
+.book-imprint b{font:italic 15cqw/1 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.book-imprint i{height:1px;flex:1;background:#fff9e67a}
+.book-title{
+  position:absolute;inset:28% 7% auto 12%;font:700 10.3cqw/1.32 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 1px 3px #211b3821;
+}
+.book-title,.book-wall .pcard h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.book-title span,.book-title small{white-space:nowrap}
+.book-title small{font-size:.8em}
+.book-art{position:absolute;bottom:0;left:0;width:100%;color:#fff4d8}
+.book-ribbon{
+  position:absolute;top:0;right:6%;width:12%;padding:4% 0 8%;text-align:center;
+  font-size:5cqw;line-height:1.2;font-weight:800;color:#553300;background:linear-gradient(90deg,#f2bf54,#ffe59d,#f6c85d);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+}
+.book-imprint:has(~ .book-ribbon){right:23%}
+.book-meta,.book-byline,.book-author{display:flex;align-items:center;gap:10px}
+.book-meta{margin-top:20px;font:600 12.5px/1.5 var(--mono);letter-spacing:.06em;color:color-mix(in srgb,var(--gold) 69%,#392609)}
+.book-meta .tag{font-family:var(--body);letter-spacing:normal}
+.book-wall .pcard h3{font-size:17px;line-height:1.5;min-height:3em;margin:9px 0 13px;font-weight:800;text-wrap:balance}
+.book-byline{justify-content:space-between;color:var(--sw-secondary);font-size:12px}
+.book-author{gap:6px;background:#fffefa;border:1px solid var(--sw-line);border-radius:99px;padding:2px 9px 2px 3px}
+.book-author img{width:20px;height:20px;border-radius:50%}
+.book-wall .pcard .bar{height:3px;margin-top:13px;background:var(--sw-line)}
+.book-wall .col-quiet{align-items:center;row-gap:22px}
+.book-wall .col-quiet>section{grid-column:2/-1}
+.book-wall .col-quiet .kicker{font:12px/1.6 var(--mono);color:var(--sw-secondary)}
+.book-wall .col-quiet h3{font-size:24px;margin:10px 0}
+.book-wall .col-quiet p{color:var(--sw-secondary);font-size:14px}
+.book-wall .col-quiet .lock-note{margin-top:14px;gap:6px}
+.book-wall .col-quiet .go{display:flex;width:fit-content;margin-top:20px}
+@media (prefers-reduced-motion:no-preference){
+  .book-cover{transition:transform .18s ease}
+  .book-wall :is(.pcard,.col-quiet):is(:hover,:focus-visible) .book-cover{transform:translateY(-4px)}
+}
+@media (max-width:1179px){.book-wall{--shelf-columns:3}}
+@media (max-width:879px){.book-wall{--shelf-columns:2}}
+@media (max-width:760px){
+  body:has(.book-wall) .hd-in{overflow-x:auto;scrollbar-width:none;gap:4px;padding-inline:10px}
+  body:has(.book-wall) .brand{gap:5px}
+  body:has(.book-wall) .hd-nav a{padding-inline:4px}
+  body:has(.book-wall) .sres{position:fixed;top:64px;right:12px;max-width:calc(100vw - 24px)}
+}
+@media (max-width:600px){
+  .book-wall{--shelf-columns:1}
+  .book-wall .grid,.book-wall .col-quiet{max-width:360px;margin-inline:auto}
+  .book-wall .col-quiet>section{grid-column:1}
+  .book-wall .stats{gap:16px 24px}
+  .book-wall .pcard h3{min-height:0}
+}
+@media (max-width:435px){
+  .book-wall .stat{flex-basis:40%}
+  .book-wall .hero-cta .btn{padding-inline:13px}
+}
 .bar{height:5px;border-radius:5px;background:#efecf4;flex:1;overflow:hidden;min-width:44px}
 .bar i{display:block;height:100%;background:var(--pc,#8f79d8);border-radius:4px}
 
@@ -306,16 +377,10 @@ h1,h2,h3,h4,p{margin:0}
   .mob-cat.show{display:inline-flex!important}
   .hero{padding:34px 0 18px}
   .iw-cols,.iw-cands,.iw-grid6{grid-template-columns:1fr}
-  .col-quiet{padding:16px}
 }
 .mob-cat{display:none;position:fixed;left:14px;bottom:18px;z-index:36;height:44px;padding:0 18px;border-radius:999px;background:var(--night);color:#fff;font-weight:700;font-size:13px;align-items:center;gap:8px;box-shadow:0 12px 30px #19162b40}
 
-/* ---------- 加餐专栏（刻意弱化，不抢主课） ---------- */
-.col-quiet{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:8px 0 12px;padding:18px 20px;border-radius:var(--r);background:var(--white);border:1px solid var(--line);box-shadow:var(--sh)}
-.col-quiet .kicker{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
-.col-quiet h3{font-size:16.5px;font-weight:800;margin:6px 0 6px;line-height:1.35}
-.col-quiet p{font-size:13px;color:var(--muted);line-height:1.7;max-width:52em}
-.col-quiet .go{flex:none;align-self:center}
+/* ---------- 专栏页 ---------- */
 .col-scenes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .col-scene{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--soft);color:#56357e;border:1px solid #e4dcf3}
 .lock-note{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;background:#fdf1dd;color:#a3600c;font-size:12.5px;font-weight:700}
@@ -2602,21 +2667,58 @@ function setRing(){
 }
 
 /* ---------- 视图 ---------- */
+// 同一套封面版式，按章号轮换五种线描。全部路径随网页离线生成。
+function bookArt(n){
+  const lines = (count, draw) => Array.from({length:count}, (_,i)=>draw(i)).join('');
+  let art;
+  switch(n % 5){
+    case 1: // 山浪
+      art = lines(31,i=>`<path d="M-10 ${50+i*5} C85 ${-24+i*4} 190 ${180+i*2} 315 ${12+i*4}"/>`);
+      break;
+    case 2: // 轨道
+      art = lines(24,i=>`<ellipse cx="188" cy="138" rx="132" ry="53" transform="rotate(${i*7.5} 188 138)"/>`);
+      break;
+    case 3: // 折扇
+      art = lines(44,i=>`<path d="M${-40+i*6} 210 L${96+i*5} ${10+i*2} L340 ${140+i*2}"/>`);
+      break;
+    case 4: // 同心弧
+      art = lines(28,i=>`<circle cx="78" cy="178" r="${22+i*5.15}"/><circle cx="270" cy="166" r="${22+i*5.15}"/>`);
+      break;
+    default: // 扭转的方框
+      art = lines(24,i=>`<rect x="${79+i*3}" y="${18+i*3}" width="${186-i*6}" height="${186-i*6}" transform="rotate(${12+i*3} 172 111)"/>`);
+  }
+  return `<svg class="book-art" aria-hidden="true" viewBox="0 0 300 175" fill="none" stroke="currentColor" stroke-width=".9" stroke-opacity=".58">${art}</svg>`;
+}
+
+function bookCover(number, title, pattern, read){
+  const heading = esc(title).replace(/算法|一人|商业闭环/g,'<span>$&</span>')
+    .replace(/（[a-z]+）/gi,'<small>$&</small>');
+  return `<div class="book-cover">
+    <div class="book-imprint" aria-hidden="true"><b>${esc(number)}</b><i></i>斯文Buddy</div>
+    <div class="book-title" aria-hidden="true">${heading}</div>
+    ${bookArt(pattern)}
+    ${read?'<span class="book-ribbon">已读</span>':''}
+  </div>`;
+}
+
 function viewMap(){
   const st = pct();
   const resume = resumeMainId();
   const colHtml = C.map(c=>{
     const cd = c.lessons.filter(i=>done[i]).length;
-    return `<div class="col-quiet">
-      <div>
+    return `<a class="col-quiet" href="#/${c.id}" style="--pc:${c.color}">
+      ${bookCover(c.id.toUpperCase(),c.shortName || c.name,0,false)}
+      <section>
         <div class="kicker">付费专栏 · 不占主课 01～12 · ${c.lessons.length} 讲</div>
         <h3>${esc(c.shortName || c.name)}</h3>
         <p>走进企业业务现场：交付、签单、报价风控与 FDE 入行，独立于主课序列。</p>
-      </div>
-      <a class="btn ghost go" href="#/${c.id}">查看专栏${cd?` · ${cd}/${c.lessons.length}`:` · ${c.lessons.length} 讲`}</a>
-    </div>`;
+        ${c.locked?`<span class="lock-note"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3M8 10v2"/></svg>正文未开放 · 先看目录</span>`:''}
+        <span class="btn ghost go">查看专栏${cd?` · ${cd}/${c.lessons.length}`:` · ${c.lessons.length} 讲`}</span>
+      </section>
+    </a>`;
   }).join('');
   app.innerHTML = `
+  <div class="book-wall">
   <div class="hero"><div class="wrap">
     <div class="eyebrow"><i></i>斯文Buddy · AI伴学</div>
     <h1>学 AI，从入门到<span>真正会用</span></h1>
@@ -2640,23 +2742,26 @@ function viewMap(){
         const totalCnt = isReady ? p.lessons.length : (p.plannedCount || 0);
         const d = p.lessons.filter(i=>done[i]).length;
         const pr = p.lessons.length? d/p.lessons.length*100 : 0;
+        const number = String(p.n).padStart(2,'0');
+        const read = isReady && p.lessons.length > 0 && d === p.lessons.length;
         return `<a class="pcard" href="#/p/${p.n}" style="--pc:${p.color}">
-          <div class="no">
-            <span>${String(p.n).padStart(2,'0')}${p.kicker?' · '+esc(p.kicker):''}</span>
+          ${bookCover(number,p.name.split('：')[0],p.n,read)}
+          <div class="book-meta">
+            <span>第 ${number} 章</span>
             <span class="tag ${isReady?'act':'fin'}">${isReady?'已上线':'规划大纲'}</span>
           </div>
           <h3>${esc(p.name)}</h3>
-          <p>${esc(p.desc||'')}</p>
-          <div class="foot">
-            <span class="cnt">${totalCnt} 节</span>
-            <span class="bar"><i style="width:${isReady?pr:0}%"></i></span>
-            <span class="cnt">${isReady ? Math.round(pr)+'%' : '待更新'}</span>
+          <div class="book-byline">
+            <span class="book-author"><img src="assets/logo.png" alt="">斯文 · AI伴学</span>
+            <span class="mono">${totalCnt} 节 · ${isReady ? Math.round(pr)+'%' : '待更新'}</span>
           </div>
+          <div class="bar"><i style="width:${isReady?pr:0}%"></i></div>
         </a>`
       }).join('')}
     </div>
-    ${C.length ? `<div class="sec-hd" style="margin-top:36px"><div><h2>付费专栏</h2><p>独立于 12 门主课之外的商业实战，面向企业现场交付与职业跃迁</p></div></div>${colHtml}` : ''}
+    ${C.length ? `<div class="sec-hd"><div><h2>付费专栏</h2><p>独立于 12 门主课之外的商业实战，面向企业现场交付与职业跃迁</p></div></div>${colHtml}` : ''}
     <div class="foot"><b>关于本站：</b>斯文Buddy · AI伴学本地知识库，进度、笔记、收藏都存在你自己的浏览器里。</div>
+  </div>
   </div>`;
 }
 
